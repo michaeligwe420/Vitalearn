@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vital N App</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --primary:#22c55e;
+  --dark:#000;
+  --card:rgba(15,23,42,.9);
+  --text:#e5e7eb;
+  --muted:#94a3b8;
+}
+*{box-sizing:border-box;font-family:system-ui,sans-serif}
+body{
+  margin:0;height:100vh;color:var(--text);
+  background:
+  linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),
+  url("https://images.unsplash.com/photo-1605902711622-cfb43c4437d1");
+  background-size:cover;background-position:center;
+}
+.hidden{display:none}
+.app{max-width:420px;margin:auto;padding:1rem}
+
+/* HEADER */
+.header{
+  display:flex;justify-content:space-between;align-items:center
+}
+.hamburger{
+  font-size:1.8rem;cursor:pointer
+}
+
+/* MENU */
+.menu{
+  position:fixed;top:0;right:0;width:260px;height:100%;
+  background:#020617;padding:1rem;
+  transform:translateX(100%);
+  transition:.3s;
+}
+.menu.open{transform:translateX(0)}
+.menu button{
+  width:100%;margin:.5rem 0;padding:.7rem;
+  border:none;border-radius:12px;
+  background:#111;color:#fff
+}
+
+/* CARDS */
+.card{
+  background:var(--card);
+  padding:1.2rem;border-radius:18px;margin-top:1rem
+}
+input,select{
+  width:100%;padding:.7rem;border:none;
+  border-radius:10px;margin:.4rem 0
+}
+button{
+  width:100%;padding:.7rem;
+  border-radius:999px;border:none;
+  background:var(--primary);font-weight:bold
+}
+
+/* SPIN */
+.wheel{
+  height:120px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:#111;margin:1rem auto;font-size:1.4rem
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- LOGIN -->
+<div id="login">
+  <h1 style="text-align:center;color:var(--primary)">Vital N App</h1>
+  <div class="card">
+    <input id="email" placeholder="Email">
+    <input id="pass" type="password" placeholder="Password">
+    <button onclick="login()">Login / Sign Up</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dash" class="hidden">
+
+  <div class="header">
+    <h2>Dashboard</h2>
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+  </div>
+
+  <div class="card">
+    <p>Balance: $<span id="bal">0.00</span></p>
+  </div>
+
+  <div class="card">
+    <h3>Earn More</h3>
+    <button onclick="earnTask()">Visit Social Page (+$0.10)</button>
+    <button onclick="watchVideo()">Watch Video (+$0.05)</button>
+  </div>
+
+  <div class="card">
+    <h3>Spin & Win</h3>
+    <div class="wheel" id="wheel">$0.00</div>
+    <button onclick="spin()">Spin</button>
+  </div>
+
+</div>
+
+<!-- MENU -->
+<div id="menu" class="menu">
+  <button onclick="openSection('dash')">Dashboard</button>
+  <button onclick="openSection('wallet')">Wallet</button>
+  <button onclick="openSection('about')">About Us</button>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<!-- WALLET -->
+<div id="wallet" class="hidden">
+  <h2>Wallet</h2>
+
+  <div class="card">
+    <h3>Deposit (Manual)</h3>
+    <p><b>Bank:</b> palm pay</p>
+    <p><b>Account Name:</b> michael chibuike igwe</p>
+    <p><b>Account Number:</b> 7079143205</p>
+
+    <input placeholder="amount deposit">
+    <input placeholder="Your Account Name">
+    <button onclick="verifyDeposit()">Submit Deposit</button>
+  </div>
+
+  <div class="card">
+    <h3>Withdraw</h3>
+    <p>Withdrawals are reviewed manually.</p>
+    <button disabled>Request Withdrawal</button>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="hidden">
+  <h2>About Vital N App</h2>
+  <div class="card">
+    <p>
+      Vital N App is a digital engagement and reward platform designed
+      to help users earn through verified online activities such as
+      content interaction, promotional tasks, and reward simulations.
+    </p>
+    <p>
+      All earnings shown are part of a demo environment and subject to
+      review and verification by the platform administrators.
+    </p>
+  </div>
+</div>
+
+</div>
+
+<script>
+let bal=0
+
+function login(){
+  localStorage.user=email.value
+  show('dash')
+}
+function logout(){
+  localStorage.clear();location.reload()
+}
+function toggleMenu(){
+  menu.classList.toggle('open')
+}
+function show(id){
+  ['login','dash','wallet','about'].forEach(x=>document.getElementById(x).classList.add('hidden'))
+  document.getElementById(id).classList.remove('hidden')
+  menu.classList.remove('open')
+}
+function openSection(id){show(id)}
+
+function earnTask(){
+  window.open("https://x.com/yourusername","_blank")
+  bal+=0.10;update()
+}
+function watchVideo(){
+  window.open("https://youtube.com/@yourchannel","_blank")
+  bal+=0.05;update()
+}
+function spin(){
+  const prizes=[0,0.01,0.1,0.5,1,3]
+  const win=prizes[Math.floor(Math.random()*prizes.length)]
+  wheel.innerText="$"+win
+  bal+=win;update()
+}
+function update(){balEl.innerText=bal.toFixed(2)}
+
+function verifyDeposit(){
+  alert("Deposit submitted. Awaiting verification.")
+}
+
+const balEl=document.getElementById('bal')
+if(localStorage.user)show('dash')
+</script>
+
+</body>
+</html>
